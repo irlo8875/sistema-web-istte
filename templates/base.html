@@ -1,0 +1,232 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <meta name="description" content="Portal web oficial de servicios institucionales del Instituto Tecnológico Superior Tecnoecuatoriano (ISTTE).">
+    <title>{% block title %}Portal Institucional | ISTTE{% endblock %}</title>
+
+    <!-- Google Fonts: Outfit (modern titles) & Caveat (cursive/script accents) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+</head>
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓN DINÁMICO Y DESPLEGABLE -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-xl navbar-istte py-3" aria-label="Navegación principal">
+            <div class="container-fluid px-xl-5">
+                <!-- Logotipo Oficial ISTTE -->
+                <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="{% url 'index' %}">
+                    <svg width="45" height="45" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="logo-spinner">
+                        <circle cx="50" cy="50" r="48" fill="#0A3B7C" />
+                        <g fill="#2EA62E">
+                            <path d="M50 18 C60 18 70 30 66 42 C58 40 52 32 50 18 Z" />
+                            <path d="M50 18 C60 18 70 30 66 42 C58 40 52 32 50 18 Z" transform="rotate(60 50 50)" />
+                            <path d="M50 18 C60 18 70 30 66 42 C58 40 52 32 50 18 Z" transform="rotate(120 50 50)" />
+                            <path d="M50 18 C60 18 70 30 66 42 C58 40 52 32 50 18 Z" transform="rotate(180 50 50)" />
+                            <path d="M50 18 C60 18 70 30 66 42 C58 40 52 32 50 18 Z" transform="rotate(240 50 50)" />
+                            <path d="M50 18 C60 18 70 30 66 42 C58 40 52 32 50 18 Z" transform="rotate(300 50 50)" />
+                        </g>
+                        <circle cx="50" cy="50" r="12" fill="#0A3B7C" stroke="#FFFFFF" stroke-width="3" />
+                    </svg>
+                    <div>
+                        <span class="navbar-brand-text d-block m-0">TECNOECUATORIANO</span>
+                        <span class="navbar-brand-subtext text-uppercase fw-bold text-success" style="font-size: 0.65rem; letter-spacing: 0.5px;">Instituto Superior Tecnológico</span>
+                    </div>
+                </a>
+                
+                <!-- Toggler móvil -->
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Alternar navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <!-- Elementos del menú desplegables -->
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav mx-auto mb-2 mb-xl-0 gap-1 text-center">
+                        
+                        <!-- 1. Información Institucional (Desplegable) -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link nav-link-istte dropdown-toggle" href="#" id="menuInfo" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Información Institucional
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-custom border-0 shadow" aria-labelledby="menuInfo">
+                                <li><a class="dropdown-item" href="{% url 'organigrama' %}">Autoridades</a></li>
+                                <li><a class="dropdown-item" href="{% url 'planificacion_estrategica' %}">Organigrama</a></li>
+                                <li><a class="dropdown-item" href="{% url 'autoridades' %}">Planificacion</a></li>
+                                <li><a class="dropdown-item" href="{% url 'sedes_campus' %}">Sedes - Campus</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- 2. Oferta Académica (Desplegable) -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link nav-link-istte dropdown-toggle" href="#" id="menuOferta" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Oferta Académica
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-custom border-0 shadow" aria-labelledby="menuOferta">
+                                        <li><a class="dropdown-item" href="{% url 'carreras' %}">Escuela de Conducción</a></li>
+                                <li><a class="dropdown-item" href="{% url 'detalle_carreras' %}">Modalidad en Línea</a></li>
+                                <li><a class="dropdown-item" href="{% url 'detalle_carreras' %}">Modalidad Presencial</a></li>
+                                <li><a class="dropdown-item" href="{% url 'validacion_experiencia' %}">Validación</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- 3. Servicios (Desplegable) -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link nav-link-istte dropdown-toggle" href="#" id="menuServicios" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Servicios
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-custom border-0 shadow" aria-labelledby="menuServicios">
+                                <li><a class="dropdown-item" href="{% url 'biblioteca' %}">Asociación de Graduados</a></li>
+                                <li><a class="dropdown-item" href="{% url 'portal_empleo' %}">Bibliotecta</a></li>
+                                <li><a class="dropdown-item" href="{% url 'asociacion_graduados' %}">CEC TECNO</a></li>
+                                <li><a class="dropdown-item" href="{% url 'soporte_tecnico' %}">Portal de Empleo</a></li>
+                                <li><a class="dropdown-item" href="{% url 'unidad_titulacion' %}">Soporte Técnico</a></li>
+                                <li><a class="dropdown-item" href="{% url 'cec_tecno' %}">Unidad de Titulacion</a></li>
+                                <li><a class="dropdown-item" href="{% url 'multimedia' %}">Noticias</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- 4. Unidades Académicas (Desplegable) -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link nav-link-istte dropdown-toggle" href="#" id="menuUnidades" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Unidades Académicas
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-custom border-0 shadow" aria-labelledby="menuUnidades">
+                                <li><a class="dropdown-item" href="{% url 'bienestar' %}">Bienestar</a></li>
+                                <li><a class="dropdown-item" href="{% url 'vinculacion' %}">Clubes</a></li>
+                                <li><a class="dropdown-item" href="{% url 'investigacion' %}">Investigación</a></li>
+                                <li><a class="dropdown-item" href="{% url 'proceso_admision' %}">Vinculacion</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- 5. Admisiones (Desplegable) -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link nav-link-istte dropdown-toggle" href="#" id="menuAdmisiones" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Admisiones
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-custom border-0 shadow" aria-labelledby="menuAdmisiones">
+                                <li><a class="dropdown-item" href="{% url 'proceso_admision' %}">Proceso de Admisión</a></li>
+                                <li><a class="dropdown-item" href="{% url 'becas_incentivos' %}">Becas e Incentivos</a></li>
+                                <li><a class="dropdown-item" href="{% url 'inscripcion' %}">Inscripción en Línea</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <!-- 6. Botón de Contacto Destacado (Verde) -->
+                    <div class="text-center mt-3 mt-xl-0">
+                        <a href="{% url 'contacto' %}" class="btn btn-contacto-nav py-2 px-4 d-inline-flex align-items-center gap-2">
+                            <span>CONTACTO</span>
+                            <i class="bi bi-arrow-right-short" aria-hidden="true" style="font-size: 1.25rem;"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO ESPECÍFICO DE CADA SUBPÁGINA -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- BOTÓN DE WHATSAPP FLOTANTE INTERACTIVO -->
+    <a href="https://wa.me/593999999999" class="whatsapp-float d-flex align-items-center gap-2 text-decoration-none shadow" target="_blank" rel="noopener noreferrer" aria-label="Chatear por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+        <span class="whatsapp-text">¿Necesitas ayuda? <strong>¡Chatea con nosotros!</strong></span>
+    </a>
+
+    <!-- FOOTER INSTITUCIONAL -->
+    <footer id="contacto-footer" class="footer-istte">
+        <div class="container">
+            <div class="row g-4 justify-content-between">
+                <!-- Información Logo y Marca -->
+                <div class="col-12 col-md-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <svg width="35" height="35" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="50" cy="50" r="48" fill="#0A3B7C" />
+                            <g fill="#2EA62E">
+                                <path d="M50 18 C60 18 70 30 66 42 C58 40 52 32 50 18 Z" />
+                                <path d="M50 18 C60 18 70 30 66 42 C58 40 52 32 50 18 Z" transform="rotate(60 50 50)" />
+                                <path d="M50 18 C60 18 70 30 66 42 C58 40 52 32 50 18 Z" transform="rotate(120 50 50)" />
+                                <path d="M50 18 C60 18 70 30 66 42 C58 40 52 32 50 18 Z" transform="rotate(180 50 50)" />
+                                <path d="M50 18 C60 18 70 30 66 42 C58 40 52 32 50 18 Z" transform="rotate(240 50 50)" />
+                                <path d="M50 18 C60 18 70 30 66 42 C58 40 52 32 50 18 Z" transform="rotate(300 50 50)" />
+                            </g>
+                            <circle cx="50" cy="50" r="12" fill="#0A3B7C" stroke="#FFFFFF" stroke-width="3" />
+                        </svg>
+                        <div>
+                            <span class="footer-logo-title d-block m-0 h5">TECNOECUATORIANO</span>
+                            <span class="footer-logo-subtitle text-success">Instituto Superior Tecnológico</span>
+                        </div>
+                    </div>
+                    <p class="small text-secondary mb-4">
+                        Formamos profesionales altamente capacitados con competencias sólidas para el desarrollo de la sociedad.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook Oficial ISTTE">
+                            <i class="bi bi-facebook" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Twitter Oficial ISTTE">
+                            <i class="bi bi-twitter-x" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram Oficial ISTTE">
+                            <i class="bi bi-instagram" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Enlaces Rápidos -->
+                <div class="col-12 col-md-3 col-lg-2">
+                    <h2 class="footer-heading">Enlaces Rápidos</h2>
+                    <ul class="footer-links-list">
+                        <li><a href="{% url 'autoridades' %}" class="footer-link">Autoridades</a></li>
+                        <li><a href="{% url 'carreras' %}" class="footer-link">Oferta Académica</a></li>
+                        <li><a href="{% url 'portal_empleo' %}" class="footer-link">Portal de Empleo</a></li>
+                        <li><a href="{% url 'contacto' %}" class="footer-link">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Información de Contacto -->
+                <div class="col-12 col-md-4">
+                    <h2 class="footer-heading">Encuéntranos</h2>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-geo-alt-fill footer-contact-icon" aria-hidden="true"></i>
+                        <address class="m-0 small text-secondary">
+                            <strong>Sede Principal:</strong> Av. 10 de Agosto N31-140 y Mariana de Jesús, Quito - Ecuador
+                        </address>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-telephone-fill footer-contact-icon" aria-hidden="true"></i>
+                        <div class="small text-secondary">
+                            <strong>Teléfono:</strong> (02) 256-5555
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila Inferior Legal -->
+            <div class="footer-bottom text-center">
+                <p class="m-0 small">&copy; 2026 Instituto Tecnológico Superior Tecnoecuatoriano. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS con Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+
+    <!-- Custom JS -->
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+{% extends 'base.html' %}
+{% load static %}
+ 
+{% block title %}Inicio | ISTTE - Instituto Superior Tecnológico Tecnoecuatoriano{% endblock %}
+ 
+{% block content %}
+<!-- HERO SECTION -->
+<section class="hero-container position-relative overflow-hidden" aria-label="Introducción institucional">
+    <div class="hero-background-graphics" aria-hidden="true">
+        <div class="glow-sphere-1"></div>
+        <div class="glow-sphere-2"></div>
+        <div class="hex-grid-pattern"></div>
+    </div>
+    <div class="hero-background-overlay" aria-hidden="true"></div>
+ 
+    <div class="container position-relative z-3">
+        <div class="row align-items-center gy-5">
+            <div class="col-12 col-xl-6">
+                <span class="badge-accent-top d-inline-flex align-items-center gap-2 mb-4">BIENVENIDO AL FUTURO</span>
+ 
+                <h1 class="hero-main-title">
+                    Formamos profesionales que <span class="text-green-accent">transforman</span>
+                    <span class="text-cursive d-block">el mundo</span>
+                </h1>
+ 
+                <p class="hero-main-desc">
+                    Carreras tecnológicas innovadoras con alta empleabilidad y una formación integral que impulsa tu potencial.
+                </p>
+ 
+                <div class="hero-button-group">
+                    <a href="{% url 'carreras' %}" class="btn btn-explora d-inline-flex align-items-center gap-2">
+                        EXPLORA NUESTRAS CARRERAS
+                        <i class="bi bi-arrow-right-short"></i>
+                    </a>
+                    <a href="{% url 'autoridades' %}" class="btn btn-conoce-mas d-inline-flex align-items-center gap-2">
+                        CONOCE MÁS
+                        <i class="bi bi-play-circle-fill fs-5"></i>
+                    </a>
+                </div>
+ 
+                <div class="hero-features">
+                    <div class="hero-feature-item">
+                        <i class="bi bi-graph-up-arrow"></i>
+                        <span>Alta empleabilidad</span>
+                    </div>
+                    <div class="hero-feature-item">
+                        <i class="bi bi-patch-check"></i>
+                        <span>Educación de calidad</span>
+                    </div>
+                    <div class="hero-feature-item">
+                        <i class="bi bi-people"></i>
+                        <span>Vinculación social</span>
+                    </div>
+                    <div class="hero-feature-item">
+                        <i class="bi bi-lightbulb"></i>
+                        <span>Innovación tecnológica</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="col-12 col-xl-6">
+                <div class="hero-image-wrapper ms-xl-auto position-relative">
+                    <img src="{% static 'images/hero-girl.png' %}" alt="Estudiante ISTTE" class="hero-girl-image img-fluid">
+                    <div class="hero-image-backdrop"></div>
+                    <span class="hero-ring hero-ring-1"></span>
+                    <span class="hero-ring hero-ring-2"></span>
+                    <span class="hero-dot hero-dot-1"></span>
+                    <span class="hero-dot hero-dot-2"></span>
+ 
+                    <div class="hero-badge">
+                        <i class="bi bi-star-fill"></i>
+                        <div>
+                            <strong>INSTITUCIÓN ACREDITADA</strong>
+                            <small>Comprometidos con la excelencia académica</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+<!-- SECCIÓN: Tarjetas Flotantes Superpuestas (Overlay) -->
+<section class="overlay-cards-section position-relative z-4" aria-label="Secciones rápidas">
+    <div class="cards-marquee">
+        <div class="cards-marquee-track">
+ 
+            <!-- Tarjeta 1: Oferta Académica -->
+            <article class="card-overlay p-4 text-center d-flex flex-column justify-content-between h-100 shadow-sm border border-light-subtle">
+                <div>
+                    <div class="icon-circle-overlay green-bg mx-auto mb-3" aria-hidden="true">
+                        <i class="bi bi-mortarboard"></i>
+                    </div>
+                    <h2 class="h5 fw-bold mb-2">Oferta Académica</h2>
+                    <p class="small text-muted mb-3">Carreras tecnológicas diseñadas para el mundo actual.</p>
+                </div>
+                <a href="{% url 'carreras' %}" class="card-overlay-link text-decoration-none">
+                    <span>VER CARRERAS</span>
+                    <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
+                </a>
+            </article>
+ 
+            <!-- Tarjeta 2: Vinculación -->
+            <article class="card-overlay p-4 text-center d-flex flex-column justify-content-between h-100 shadow-sm border border-light-subtle">
+                <div>
+                    <div class="icon-circle-overlay blue-bg mx-auto mb-3" aria-hidden="true">
+                        <i class="bi bi-graph-up"></i>
+                    </div>
+                    <h2 class="h5 fw-bold mb-2">Vinculación</h2>
+                    <p class="small text-muted mb-3">Proyectos y convenios que conectan con el entorno.</p>
+                </div>
+                <a href="{% url 'vinculacion' %}" class="card-overlay-link text-decoration-none">
+                    <span>CONOCE MÁS</span>
+                    <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
+                </a>
+            </article>
+ 
+            <!-- Tarjeta 3: Investigación -->
+            <article class="card-overlay p-4 text-center d-flex flex-column justify-content-between h-100 shadow-sm border border-light-subtle">
+                <div>
+                    <div class="icon-circle-overlay green-bg mx-auto mb-3" aria-hidden="true">
+                        <i class="bi bi-clipboard-pulse"></i>
+                    </div>
+                    <h2 class="h5 fw-bold mb-2">Investigación</h2>
+                    <p class="small text-muted mb-3">Impulsamos la innovación y el desarrollo tecnológico.</p>
+                </div>
+                <a href="{% url 'investigacion' %}" class="card-overlay-link text-decoration-none">
+                    <span>VER PROYECTOS</span>
+                    <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
+                </a>
+            </article>
+ 
+            <!-- Tarjeta 4: Noticias y Eventos -->
+            <article class="card-overlay p-4 text-center d-flex flex-column justify-content-between h-100 shadow-sm border border-light-subtle">
+                <div>
+                    <div class="icon-circle-overlay blue-bg mx-auto mb-3" aria-hidden="true">
+                        <i class="bi bi-envelope-paper-fill"></i>
+                    </div>
+                    <h2 class="h5 fw-bold mb-2">Contacto Institucional</h2>
+                    <p class="small text-muted mb-3">Escríbenos para recibir atención personalizada y resolver tus dudas.</p>
+                </div>
+                <a href="{% url 'contacto' %}" class="card-overlay-link text-decoration-none">
+                    <span>CONTACTAR</span>
+                    <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
+                </a>
+            </article>
+ 
+            <!-- ===== MISMAS 4 TARJETAS REPETIDAS (necesarias para el loop continuo del marquee) ===== -->
+            <article class="card-overlay p-4 text-center d-flex flex-column justify-content-between h-100 shadow-sm border border-light-subtle" aria-hidden="true">
+                <div>
+                    <div class="icon-circle-overlay green-bg mx-auto mb-3">
+                        <i class="bi bi-mortarboard"></i>
+                    </div>
+                    <h2 class="h5 fw-bold mb-2">Oferta Académica</h2>
+                    <p class="small text-muted mb-3">Carreras tecnológicas diseñadas para el mundo actual.</p>
+                </div>
+                <a href="{% url 'carreras' %}" class="card-overlay-link text-decoration-none" tabindex="-1">
+                    <span>VER CARRERAS</span>
+                    <i class="bi bi-arrow-right-short"></i>
+                </a>
+            </article>
+ 
+            <article class="card-overlay p-4 text-center d-flex flex-column justify-content-between h-100 shadow-sm border border-light-subtle" aria-hidden="true">
+                <div>
+                    <div class="icon-circle-overlay blue-bg mx-auto mb-3">
+                        <i class="bi bi-graph-up"></i>
+                    </div>
+                    <h2 class="h5 fw-bold mb-2">Vinculación</h2>
+                    <p class="small text-muted mb-3">Proyectos y convenios que conectan con el entorno.</p>
+                </div>
+                <a href="{% url 'vinculacion' %}" class="card-overlay-link text-decoration-none" tabindex="-1">
+                    <span>CONOCE MÁS</span>
+                    <i class="bi bi-arrow-right-short"></i>
+                </a>
+            </article>
+ 
+            <article class="card-overlay p-4 text-center d-flex flex-column justify-content-between h-100 shadow-sm border border-light-subtle" aria-hidden="true">
+                <div>
+                    <div class="icon-circle-overlay green-bg mx-auto mb-3">
+                        <i class="bi bi-clipboard-pulse"></i>
+                    </div>
+                    <h2 class="h5 fw-bold mb-2">Investigación</h2>
+                    <p class="small text-muted mb-3">Impulsamos la innovación y el desarrollo tecnológico.</p>
+                </div>
+                <a href="{% url 'investigacion' %}" class="card-overlay-link text-decoration-none" tabindex="-1">
+                    <span>VER PROYECTOS</span>
+                    <i class="bi bi-arrow-right-short"></i>
+                </a>
+            </article>
+ 
+            <article class="card-overlay p-4 text-center d-flex flex-column justify-content-between h-100 shadow-sm border border-light-subtle" aria-hidden="true">
+                <div>
+                    <div class="icon-circle-overlay blue-bg mx-auto mb-3">
+                            <i class="bi bi-envelope-paper-fill"></i>
+                        </div>
+                        <h2 class="h5 fw-bold mb-2">Contacto Institucional</h2>
+                        <p class="small text-muted mb-3">Escríbenos para recibir atención personalizada y resolver tus dudas.</p>
+                    </div>
+                    <a href="{% url 'contacto' %}" class="card-overlay-link text-decoration-none" tabindex="-1">
+                        <span>CONTACTAR</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECCIÓN: Noticias (Multimedia) -->
+<section class="news-section container py-5" aria-label="Noticias y multimedia recientes">
+    <div class="row mb-4">
+        <div class="col-12 d-flex align-items-center justify-content-between">
+            <h2 class="section-title mb-0">Noticias</h2>
+            <a href="{% url 'multimedia' %}" class="text-primary small fw-bold">Ver todas →</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        {% for item in latest_media %}
+        <div class="col-12 col-md-6 col-lg-4">
+            <article class="news-card card border-0 rounded-4 shadow-sm h-100 overflow-hidden">
+                <div class="ratio ratio-16x9">
+                    {% if item.image %}
+                        <img src="{{ item.image.url }}" alt="{{ item.title }}" class="card-img-top object-fit-cover">
+                    {% elif item.video %}
+                        <video controls class="w-100 h-100">
+                            <source src="{{ item.video.url }}" type="video/mp4">
+                        </video>
+                    {% else %}
+                        <img src="{% static 'images/placeholder.png' %}" alt="placeholder" class="card-img-top object-fit-cover">
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h3 class="h6 mb-0">{{ item.title }}</h3>
+                        {% if request.user.is_staff %}
+                        <div class="admin-actions btn-group" role="group" aria-label="Acciones admin">
+                            <a class="btn btn-sm btn-outline-secondary" href="/admin/webapp/mediaitem/{{ item.id }}/change/">Editar</a>
+                            <a class="btn btn-sm btn-outline-danger" href="/admin/webapp/mediaitem/{{ item.id }}/delete/">Eliminar</a>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <p class="small text-secondary mb-3">{{ item.description|truncatechars:110 }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">{{ item.created_at|date:"d M Y" }}</small>
+                        <a href="{% url 'multimedia' %}" class="stretched-link text-istte-primary fw-bold">Leer</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info rounded-4">No hay noticias publicadas aún.</div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+ 

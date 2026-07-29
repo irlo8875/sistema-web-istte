@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Carreras Tecnológicas | ISTTE{% endblock %}
+{% block content %}
+<section class="py-5" aria-labelledby="carreras-title">
+    <div class="container py-4">
+        <!-- Breadcrumbs -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'index' %}" class="text-success text-decoration-none">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Carreras Tecnológicas</li>
+            </ol>
+        </nav>
+        
+        <div class="text-center mb-5">
+            <h1 id="carreras-title" class="fw-extrabold text-primary display-4">Carreras Tecnológicas</h1>
+            <p class="text-secondary small">Formación práctica orientada a la demanda del mercado.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Desarrollo de Software -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="p-4 border border-light-subtle rounded-4 bg-white shadow-sm h-100 d-flex flex-column justify-content-between hover-lift">
+                    <div>
+                        <div class="bg-success bg-opacity-10 text-success rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                            <i class="bi bi-code-slash fs-4"></i>
+                        </div>
+                        <h2 class="h5 fw-bold text-primary mb-2">Desarrollo de Software</h2>
+                        <p class="text-secondary small mb-3">Diseña, codifica y despliega aplicaciones de software multiplataforma.</p>
+                        <span class="badge bg-light text-primary border border-light-subtle py-2 px-3">2 Años y Medio</span>
+                    </div>
+                    <a href="{% url 'inscripcion' %}" class="btn btn-sm btn-istte-accent mt-3">Postularse</a>
+                </article>
+            </div>
+
+            <!-- Ciberseguridad -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="p-4 border border-light-subtle rounded-4 bg-white shadow-sm h-100 d-flex flex-column justify-content-between hover-lift">
+                    <div>
+                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                            <i class="bi bi-shield-lock-fill fs-4"></i>
+                        </div>
+                        <h2 class="h5 fw-bold text-primary mb-2">Ciberseguridad</h2>
+                        <p class="text-secondary small mb-3">Protege infraestructuras críticas y asegura la privacidad informática.</p>
+                        <span class="badge bg-light text-primary border border-light-subtle py-2 px-3">2 Años y Medio</span>
+                    </div>
+                    <a href="{% url 'inscripcion' %}" class="btn btn-sm btn-istte-primary mt-3">Postularse</a>
+                </article>
+            </div>
+
+            <!-- Administración de Empresas -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="p-4 border border-light-subtle rounded-4 bg-white shadow-sm h-100 d-flex flex-column justify-content-between hover-lift">
+                    <div>
+                        <div class="bg-success bg-opacity-10 text-success rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                            <i class="bi bi-briefcase-fill fs-4"></i>
+                        </div>
+                        <h2 class="h5 fw-bold text-primary mb-2">Administración</h2>
+                        <p class="text-secondary small mb-3">Gestiona recursos de forma eficiente y lidera proyectos organizacionales.</p>
+                        <span class="badge bg-light text-primary border border-light-subtle py-2 px-3">2 Años</span>
+                    </div>
+                    <a href="{% url 'inscripcion' %}" class="btn btn-sm btn-istte-accent mt-3">Postularse</a>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

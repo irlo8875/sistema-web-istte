@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Organigrama | ISTTE{% endblock %}
+{% block content %}
+<section class="py-5" aria-labelledby="organigrama-title">
+    <div class="container py-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'index' %}" class="text-success text-decoration-none">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Organigrama</li>
+            </ol>
+        </nav>
+
+        <div class="text-center mb-5">
+            <h1 id="organigrama-title" class="fw-extrabold text-primary display-4">Organigrama Institucional</h1>
+            <p class="text-secondary">Conoce la estructura administrativa y los equipos clave que dirigen el Instituto.</p>
+        </div>
+
+        <div class="row g-4 align-items-center">
+            <div class="col-12 col-lg-6">
+                <div class="border border-light-subtle rounded-4 bg-white shadow-sm p-4 h-100">
+                    <h2 class="h4 fw-bold text-primary mb-3">Estructura principal</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-3">
+                            <strong>Rectoría</strong>
+                            <p class="small text-secondary mb-0">Dirección general y control institucional.</p>
+                        </li>
+                        <li class="mb-3">
+                            <strong>Vicerrectoría Académica</strong>
+                            <p class="small text-secondary mb-0">Coordinación de planes de estudio, calidad y docencia.</p>
+                        </li>
+                        <li class="mb-3">
+                            <strong>Vicerrectoría Administrativa</strong>
+                            <p class="small text-secondary mb-0">Gestión financiera, infraestructura y recursos humanos.</p>
+                        </li>
+                        <li>
+                            <strong>Coordinación de Vinculación</strong>
+                            <p class="small text-secondary mb-0">Relación con empresas, comunidades y proyectos.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6 text-center">
+                <div class="border border-light-subtle rounded-4 bg-white shadow-sm p-4 h-100 d-flex flex-column justify-content-center">
+                    <img src="{% static 'images/hero-campus.png' %}" alt="Esquema de organigrama" class="img-fluid rounded-4 mb-4" />
+                    <p class="text-secondary mb-0">Diagrama de apoyo para comprender la estructura del instituto y sus dependencias.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Detalle de Carreras | ISTTE{% endblock %}
+{% block content %}
+<section class="py-5" aria-labelledby="detalle-title">
+    <div class="container py-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'index' %}" class="text-success text-decoration-none">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Duración y Títulos</li>
+            </ol>
+        </nav>
+
+        <div class="text-center mb-5">
+            <h1 id="detalle-title" class="fw-extrabold text-primary display-4">Carreras: Modalidad y Perfil</h1>
+            <p class="text-secondary">Información completa sobre duración, modalidad, título y perfil profesional.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6">
+                <div class="border rounded-4 p-4 bg-white shadow-sm h-100">
+                    <h2 class="h5 fw-bold text-primary">Modalidad Presencial</h2>
+                    <p class="small text-secondary mb-0">Aulas y laboratorios con formación práctica intensiva. Título: Técnico Superior Tecnológico.</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="border rounded-4 p-4 bg-white shadow-sm h-100">
+                    <h2 class="h5 fw-bold text-primary">Modalidad Virtual</h2>
+                    <p class="small text-secondary mb-0">Combinación de clases virtuales y presenciales, diseño flexible para profesionales en actividad.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

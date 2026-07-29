@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Planificación Estratégica | ISTTE{% endblock %}
+{% block content %}
+<section class="py-5" aria-labelledby="planificacion-title">
+    <div class="container py-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'index' %}" class="text-success text-decoration-none">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Planificación Estratégica</li>
+            </ol>
+        </nav>
+
+        <div class="text-center mb-5">
+            <h1 id="planificacion-title" class="fw-extrabold text-primary display-4">Planificación Estratégica</h1>
+            <p class="text-secondary">Nuestros objetivos claves, prioridades institucionales y visión de desarrollo para los próximos años.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-lg-4">
+                <div class="p-4 bg-white rounded-4 shadow-sm border border-light-subtle h-100">
+                    <h2 class="h5 fw-bold text-primary">Misión</h2>
+                    <p class="small text-secondary mb-0">Formar profesionales con habilidades tecnológicas y compromiso social para el desarrollo sostenible.</p>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4">
+                <div class="p-4 bg-white rounded-4 shadow-sm border border-light-subtle h-100">
+                    <h2 class="h5 fw-bold text-primary">Visión</h2>
+                    <p class="small text-secondary mb-0">Ser referente en educación superior tecnológica e innovación en Ecuador.</p>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4">
+                <div class="p-4 bg-white rounded-4 shadow-sm border border-light-subtle h-100">
+                    <h2 class="h5 fw-bold text-primary">Valores</h2>
+                    <p class="small text-secondary mb-0">Calidad, integridad, innovación, inclusión y responsabilidad social.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
